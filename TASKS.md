@@ -224,7 +224,8 @@ tools/check-fixture.mjs` reports a match, `npm run e2e` passed and regenerated
   - Geometry-pass commit: `301eada` (6 files, +1064/-8) pushed to `main` on 2026-12-30. Local gate green on
     the pushed tree — lint, typecheck, `test` (24 tests, 6 files), build, `node tools/check-fixture.mjs`
     (`fixture matches: cozy-1 at 86400 ticks`), Playwright e2e (1 passed). CI green — run `52792182223`,
-    job `gate`, 52s, all steps passed. The `docs/evidence/sprite-geometry.csv` and `sprite-review-pack.md`
+    job `gate`, 52s, all steps passed; the record commit `9386786` is green too — run `52792716856`, job
+    `gate`, 1m19s. The `docs/evidence/sprite-geometry.csv` and `sprite-review-pack.md`
     files are committed as validation evidence; the PowerShell tools remain outside the lint gate's file
     types, so they are checked by running them, not by ESLint/Prettier.
   - Environment note recorded during the push: the `gh` token lacks the `workflow` scope for OAuth-app
