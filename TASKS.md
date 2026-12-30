@@ -235,15 +235,31 @@ tools/check-fixture.mjs` reports a match, `npm run e2e` passed and regenerated
     `tools/contact-sheet.ps1` regenerates the review sheet
     [docs/evidence/contact-sheet.html](docs/evidence/contact-sheet.html)
     and rewrites the manifest, preserving any row already marked `confirmed`.
-  - Automated validation: `tools/check-sprite-counts.ps1` cross-checks populated-cell counts by two
-    independent routes — 52 sheets, 0 mismatches. Manifest schema and atlas-build tests come with the
-    atlas build itself in Phase 1.
+  - Automated validation: `tools/check-sprite-counts.ps1` now cross-checks populated-cell counts by three
+    independent routes — the analysis log, the manifest, and the geometry pass — and compares only the
+    inventory's sample rule: `sheets checked: 52, mismatches: 0`. Manifest schema and atlas-build tests
+    come with the atlas build itself in Phase 1.
+  - Geometry pass (measurement only, `tools/sprite-geometry.ps1`, 2026-12-30): per-cell fill, bounding box,
+    aspect, component count, mirror symmetry, baseline contact, colour, silhouette signature, shape class,
+    and family id, written to `docs/evidence/sprite-geometry.csv` and
+    [docs/evidence/sprite-review-pack.md](docs/evidence/sprite-review-pack.md). It found 353 shape
+    families, 18 of them covering 3 or more cells (154 cells total), so a confirmation can be applied to a
+    whole family at once. One family of 78 cells is a coverage group (all-ones signature — every solid
+    silhouette) and cannot be confirmed as a single shape.
+  - Two definitions of "populated" disagree by 23 cells: the inventory's sample rule counts 534, the
+    whole-cell rule counts 557. The inventory keeps the sample rule so committed numbers stay comparable;
+    the 23 differing cells are recorded as atlas gaps in the review pack. Those cells are not in the
+    manifest, so they cannot be confirmed through it until the occupancy rule is decided — a Phase 1
+    decision, recorded as a blocker below.
   - Manual validation: a person who can see the sheets flips rows to `confirmed`. The models available
-    in this session have no image channel, so nothing here is an observation of what a cell depicts.
+    in this session have no image channel (retested on a second model on 2026-12-30; both return only
+    image metadata), so nothing here is an observation of what a cell depicts.
     Chosen route (owner, 2026-12-30): the owner confirms rows personally in the review sheet and pastes
     the confirmed rows back into `assets/atlas-manifest.csv`.
   - Dependencies or blockers: no vision channel in this session; the inferred names are placeholders
     until the owner confirms them. Phase 1 may reference names only after a row is `confirmed`.
+    Second blocker: the atlas occupancy rule (sample grid vs whole cell) is undecided, which leaves 23
+    populated cells outside the manifest and outside the packer.
 
 - [ ] Open question: save lifetime and the 32-bit tick wrap.
   - `permilleAt` folds the tick with `Math.imul`, so a state recorded at tick `2^32` rolls identically to

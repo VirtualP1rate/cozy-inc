@@ -13,7 +13,8 @@ subagent returned "image omitted, unsupported in tool results" — so the invent
 measurement, not visual identification. Nothing here says what a cell *depicts*.
 
 - **Grid:** every sheet is an exact multiple of 64 px in both dimensions. 16 sheets are a single
-  64x64 cell. 534 cells are populated across the 52 sheets.
+  64x64 cell. 534 cells are populated across the 52 sheets under the inventory rule (one of 64 sample
+  points carries ink); the geometry pass below finds 557 under a whole-cell rule.
 - **Shared style:** the ink tone `#161C2E` appears in the sampled pixels of 50 of the 52 sheets, which
   is a strong consistency signal across the whole set.
 - **Animation-frame candidates:** 13 sheets contain a repeated 8x8 shape signature (the same silhouette
@@ -42,6 +43,43 @@ so a human confirmation is not overwritten by the next automated pass.
 These names are working placeholders so the atlas pipeline and the game code can reference cells by
 name before anyone has seen the art. They are inference from clustering, not identification.
 
+## Geometry pass (measurement, not observation)
+
+`tools/sprite-geometry.ps1` measures every populated cell at full resolution and writes
+[docs/evidence/sprite-geometry.csv](file:///d:/projects/cozy_inc_1/docs/evidence/sprite-geometry.csv) plus
+[docs/evidence/sprite-review-pack.md](file:///d:/projects/cozy_inc_1/docs/evidence/sprite-review-pack.md).
+It never names a cell: it reports fill, bounding box, aspect, connected-component count, mirror symmetry,
+baseline contact, dominant colour, the 8x8 sample signature, the bounds-normalised silhouette signature,
+a shape class, and the family id.
+
+Two definitions of "populated" are both legitimate, so the pass reports both instead of picking one:
+
+| Route | Definition of populated | Cells |
+| --- | --- | --- |
+| committed manifest (`tools/infer-naming.ps1`) | one of 64 sample points carries ink | 534 |
+| analysis evidence file, same rule | same sample rule | 534 |
+| geometry pass, sample rule | one of 64 sample points carries ink | 534 |
+| geometry pass, full rule | any pixel in the cell carries ink | 557 |
+
+Under the sample rule the geometry pass agrees exactly with the committed inventory (0 differences). The
+23 extra full-rule cells are thin or detached marks that no sample point lands on; they are listed as
+atlas gaps in the pack rather than merged into the inventory, so the committed numbers stay comparable
+run to run. `tools/check-sprite-counts.ps1` now cross-checks all three routes and compares only the sample
+rule, reporting the difference as gaps: `sheets checked: 52, mismatches: 0`.
+
+Why this matters for the atlas build: a packer keyed on the sample grid would skip those 23 cells, so the
+occupancy rule has to be chosen deliberately before Phase 1 — keep the sample grid, or move to whole-cell
+occupancy, which would change the committed 534. That is an open decision, not settled here.
+
+For confirmation batches: 18 shape families cover 154 cells, so one visual check can settle a whole family
+(the same name with a frame index applies to every member). A family whose signature has no empty sample
+cell is a coverage group, not a shape — every fully solid silhouette gives the same all-ones signature —
+and the pack marks those. Every cell carries its family id in the CSV, so a confirmation can be written
+back to all its members in one step.
+
+The observation channel is still a human. A vision channel was tested on two models in this session and
+returns only image metadata, never the image, so nothing in this repo states what a cell depicts.
+
 ## Pipeline rules
 
 - The build packs the committed sheets into one atlas image and emits `assets/atlas.json`, a manifest
@@ -62,4 +100,7 @@ name before anyone has seen the art. They are inference from clustering, not ide
 The cell-to-name mapping needs a pass by someone who can see the sheets. Palette and geometry
 clustering tells us the set is coherent and which sheets look like frame strips, and it produced a
 placeholder name for every populated cell, but it cannot name a cell. Until a person confirms a row
-(`status confirmed`), that row's name is inference, not content.
+(`status confirmed`), that row's name is inference, not content. The shape families in the review pack
+shorten that pass: confirming one member confirms the family. The atlas gaps listed in the pack are cells
+the inventory does not include, so they cannot be confirmed through the manifest at all until the
+occupancy rule is decided.
