@@ -30,6 +30,18 @@ measurement, not visual identification. Nothing here says what a cell *depicts*.
 Full per-sheet output is kept as evidence at [docs/evidence/sprite-analysis.txt](file:///d:/projects/cozy_inc_1/docs/evidence/sprite-analysis.txt);
 the script that produced it is [tools/analyze-sprites.ps1](file:///d:/projects/cozy_inc_1/tools/analyze-sprites.ps1).
 
+## Naming pass (inferred, not observed)
+
+`tools/infer-naming.ps1` assigns a placeholder name and category to every populated cell from three
+measurable facts per cell: palette cluster, an 8x8 shape signature, and fill fraction. The result is
+recorded in `assets/atlas-manifest.csv` with `status inferred` for all 534 cells, plus the supporting
+evidence at [docs/evidence/sprite-naming-inferred.csv](file:///d:/projects/cozy_inc_1/docs/evidence/sprite-naming-inferred.csv)
+(cluster, shape-group size, fill, dominant colour). Rows marked `confirmed` are preserved on re-run,
+so a human confirmation is not overwritten by the next automated pass.
+
+These names are working placeholders so the atlas pipeline and the game code can reference cells by
+name before anyone has seen the art. They are inference from clustering, not identification.
+
 ## Pipeline rules
 
 - The build packs the committed sheets into one atlas image and emits `assets/atlas.json`, a manifest
@@ -48,5 +60,6 @@ the script that produced it is [tools/analyze-sprites.ps1](file:///d:/projects/c
 ## Blocker
 
 The cell-to-name mapping needs a pass by someone who can see the sheets. Palette and geometry
-clustering tells us the set is coherent and which sheets look like frame strips, but it cannot name a
-cell. Until that pass happens, the manifest is a shape, not content.
+clustering tells us the set is coherent and which sheets look like frame strips, and it produced a
+placeholder name for every populated cell, but it cannot name a cell. Until a person confirms a row
+(`status confirmed`), that row's name is inference, not content.
