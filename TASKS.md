@@ -32,6 +32,19 @@ Phase 0 (Foundation) is planned but not authorized. Nothing below is implemented
   - Manual validation: compose start and healthcheck observation.
   - Dependencies or blockers: needs approval to implement; depends on the sandbox boundary above.
 
+- [ ] Build the sprite atlas and the cell-to-name manifest from `assets/tiny-swords/`.
+  - Scope: 52 committed AI-generated sheets, all on a 64 px cell grid. A build step packs one atlas
+    image and emits `assets/atlas.json` mapping cell coordinates to semantic names (tile, building,
+    unit, prop). Game code uses names only, never raw cell coordinates.
+  - Acceptance criteria: every manifest entry resolves to a cell inside an atlas page, and a test fails
+    on an out-of-range or duplicate entry. Re-packing or renaming art cannot change a run's result.
+  - Automated validation: manifest schema and atlas-build tests, `npm run test`, `npm run build`, plus a
+    rendered screenshot of a named set of cells in `docs/evidence/`.
+  - Manual validation: the cell-to-name mapping itself, by someone who can see the sheets.
+  - Dependencies or blockers: cell names need a visual pass. The models available in this session cannot
+    see images, so programmatic analysis (cell grid, per-cell shape signatures, palette) is the only
+    evidence available here; the mapping is a human step, not an agent claim.
+
 - [ ] Seeded RNG and golden fixture for the first documented run.
   - Scope: seeded RNG in `packages/sim`, one recorded fixture run stored under `docs/evidence/`.
   - Acceptance criteria: the fixture reproduces byte-for-byte through both the client and API paths.

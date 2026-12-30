@@ -84,8 +84,9 @@ multiplayer, which keeps the scope small enough for one developer.
 ## Performance and compatibility
 
 - Target environments: latest two Chrome/Edge/Firefox/Safari versions on desktop and Android/iOS.
-- Budgets: initial client payload under 500 KB gzipped; three.js draw calls under 300 for the MVP
-  scene; 60 fps on desktop, 30 fps on a mid-range phone; sim tick for a full 24 h replay under
+- Budgets: initial client payload under 500 KB gzipped; the sprite layer stays under 10 draw calls by
+  packing the committed sheets into one atlas and instancing cells rather than creating a material per
+  sprite; 60 fps on desktop, 30 fps on a mid-range phone; sim tick for a full 24 h replay under
   150 ms.
 - Save loading under 200 ms for a 10 MB save; no blocking work on first paint.
 - Containers: podman is the supported runtime; the compose file must run rootless and must not
@@ -123,13 +124,18 @@ multiplayer, which keeps the scope small enough for one developer.
 - Neighbour competition: horizon score comparison plus horde pressure. The coziest block on the block
   row attracts the wandering zombies, so neighbours compete for the same visitors. Horde pressure is a
   sim rule, not a UI flourish, so it needs its own golden fixture.
-- Art direction: mid-poly isometric diorama.
+- Art direction: the project's own AI-generated pixel sprite art in `assets/tiny-swords/` (52 sheets,
+  every sheet on a 64 px cell grid, shared palette with a recurring `#161C2E` outline tone). Rendered
+  with three.js as a packed sprite atlas on an orthographic isometric camera, z-sorted by grid row.
+  The assets are project-owned and free to use, committed as source, with no third-party license or
+  attribution obligation.
 - Hosting: public GitHub repository `cozy-inc`.
 
 ## Still open
 
-- Asset pipeline and licensing for mid-poly models and the lo-fi audio bed: own assets or
-  CC-licensed packs.
+- Which sprite cells map to which game objects. The set is visually consistent, but the cell-to-name
+  mapping needs a pass by someone who can see the sheets; it is not derivable from the files alone.
+- Audio: no audio assets exist yet, so the lo-fi bed needs a source decision.
 - Whether Heirloom effects are multipliers or new action unlocks. Multipliers keep the rule set fixed;
   action unlocks change `packages/sim` and therefore the fixture set.
 - Whether a weekly Block Goal is scored per save slot or per account.

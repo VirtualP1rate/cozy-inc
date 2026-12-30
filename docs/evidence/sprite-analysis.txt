@@ -1,0 +1,52 @@
+tiny-swords-01.png	192x256	grid64=3x4	cells=10	distinctShapes=10	repeats=x1,x1,x1	fill=42	#161C2E #B48355 #866353 #DAB570
+tiny-swords-02.png	192x192	grid64=3x3	cells=5	distinctShapes=5	repeats=x1,x1,x1	fill=17	#161C2E
+tiny-swords-03.png	256x512	grid64=4x8	cells=28	distinctShapes=5	repeats=x18,x4,x2	fill=63	#8CC3C4 #669D9D #506A69 #D0DEB5
+tiny-swords-04.png	640x256	grid64=10x4	cells=34	distinctShapes=15	repeats=x17,x2,x2	fill=60	#9BB94E #F1DA84 #F8F273 #BFBA5B
+tiny-swords-05.png	1536x192	grid64=24x3	cells=36	distinctShapes=25	repeats=x8,x2,x2	fill=17	#C6F0DB #458597
+tiny-swords-06.png	1024x128	grid64=16x2	cells=32	distinctShapes=7	repeats=x8,x7,x7	fill=2	#C6F0DB #669D9D #506A69 #D0DEB5
+tiny-swords-07.png	1024x128	grid64=16x2	cells=32	distinctShapes=8	repeats=x8,x8,x5	fill=3	#C6F0DB #8CC3C4 #669D9D #D0DEB5
+tiny-swords-08.png	1024x128	grid64=16x2	cells=32	distinctShapes=13	repeats=x8,x6,x4	fill=10	#669D9D #161C2E #8CC3C4 #506A69
+tiny-swords-09.png	1024x128	grid64=16x2	cells=32	distinctShapes=15	repeats=x8,x6,x3	fill=14	#161C2E #8CC3C4 #669D9D #506A69
+tiny-swords-10.png	64x64	grid64=1x1	cells=1	distinctShapes=1	repeats=x1	fill=64	#47ABA9
+tiny-swords-11.png	64x64	grid64=1x1	cells=1	distinctShapes=1	repeats=x1	fill=3	#161C2E #DB4C4C
+tiny-swords-12.png	64x64	grid64=1x1	cells=1	distinctShapes=1	repeats=x1	fill=9	#161C2E #7C4E5F #DB4C4C #F1E2B9
+tiny-swords-13.png	64x64	grid64=1x1	cells=1	distinctShapes=1	repeats=x1	fill=17	#161C2E #BCADA7 #DB4C4C #7C4E5F
+tiny-swords-14.png	64x64	grid64=1x1	cells=1	distinctShapes=1	repeats=x1	fill=3	#506A69 #161C2E #669D9D
+tiny-swords-15.png	64x64	grid64=1x1	cells=1	distinctShapes=1	repeats=x1	fill=10	#161C2E #8CC3C4 #D0DEB5 #669D9D
+tiny-swords-16.png	64x64	grid64=1x1	cells=1	distinctShapes=1	repeats=x1	fill=18	#161C2E #8CC3C4 #669D9D #506A69
+tiny-swords-17.png	64x64	grid64=1x1	cells=1	distinctShapes=1	repeats=x1	fill=8	#161C2E #27716F #5AB659
+tiny-swords-18.png	64x64	grid64=1x1	cells=1	distinctShapes=1	repeats=x1	fill=18	#161C2E #5AB659 #27716F #2A485E
+tiny-swords-19.png	64x64	grid64=1x1	cells=1	distinctShapes=1	repeats=x1	fill=34	#161C2E #2A485E #27716F #2F966A
+tiny-swords-20.png	64x64	grid64=1x1	cells=1	distinctShapes=1	repeats=x1	fill=6	#161C2E
+tiny-swords-21.png	64x64	grid64=1x1	cells=1	distinctShapes=1	repeats=x1	fill=12	#161C2E #3D4F4D #387253 #7CBB4E
+tiny-swords-22.png	64x64	grid64=1x1	cells=1	distinctShapes=1	repeats=x1	fill=17	#161C2E #A55A50 #387253 #E0BD60
+tiny-swords-23.png	64x64	grid64=1x1	cells=1	distinctShapes=1	repeats=x1	fill=24	#161C2E #CC804B #A55A50 #E0BD60
+tiny-swords-24.png	64x64	grid64=1x1	cells=1	distinctShapes=1	repeats=x1	fill=6	#EFE1AB #977B6B #D5B583 #161C2E
+tiny-swords-25.png	64x64	grid64=1x1	cells=1	distinctShapes=1	repeats=x1	fill=4	#161C2E #EFE1AB
+tiny-swords-26.png	64x128	grid64=1x2	cells=2	distinctShapes=2	repeats=x1,x1	fill=22	#161C2E #8E4B64 #DB4C4C #EB876A
+tiny-swords-27.png	64x128	grid64=1x2	cells=2	distinctShapes=2	repeats=x1,x1	fill=23	#161C2E #1F6782 #B48355 #866353
+tiny-swords-28.png	192x192	grid64=3x3	cells=5	distinctShapes=5	repeats=x1,x1,x1	fill=15	#161C2E #B6A66A #E7E45A #3E8698
+tiny-swords-29.png	128x192	grid64=2x3	cells=4	distinctShapes=4	repeats=x1,x1,x1	fill=28	#161C2E #866353 #B48355 #545962
+tiny-swords-30.png	128x192	grid64=2x3	cells=6	distinctShapes=6	repeats=x1,x1,x1	fill=32	#161C2E #B65555 #E3C18C #B48355
+tiny-swords-31.png	1024x192	grid64=16x3	cells=24	distinctShapes=17	repeats=x4,x4,x2	fill=42	#161C2E #DAB570 #B48355 #3E8698
+tiny-swords-32.png	256x192	grid64=4x3	cells=4	distinctShapes=4	repeats=x1,x1,x1	fill=34	#161C2E #B48355 #866353 #545962
+tiny-swords-33.png	256x192	grid64=4x3	cells=6	distinctShapes=6	repeats=x1,x1,x1	fill=23	#161C2E #B48355 #866353 #5A4646
+tiny-swords-34.png	1024x192	grid64=16x3	cells=24	distinctShapes=17	repeats=x4,x4,x2	fill=42	#161C2E #DAB570 #B48355 #B65555
+tiny-swords-35.png	320x256	grid64=5x4	cells=20	distinctShapes=15	repeats=x6,x1,x1	fill=40	#161C2E #5AB9BB #B48355 #435B7D
+tiny-swords-36.png	320x256	grid64=5x4	cells=10	distinctShapes=10	repeats=x1,x1,x1	fill=39	#B48355 #161C2E #866353 #5A4646
+tiny-swords-37.png	320x256	grid64=5x4	cells=10	distinctShapes=10	repeats=x1,x1,x1	fill=43	#161C2E #545962 #66787B #46444C
+tiny-swords-38.png	320x256	grid64=5x4	cells=20	distinctShapes=15	repeats=x6,x1,x1	fill=40	#161C2E #C5836E #B48355 #754867
+tiny-swords-39.png	128x192	grid64=2x3	cells=6	distinctShapes=6	repeats=x1,x1,x1	fill=34	#161C2E #E3C18C #AF8C79 #B48355
+tiny-swords-40.png	128x192	grid64=2x3	cells=4	distinctShapes=4	repeats=x1,x1,x1	fill=30	#B48355 #161C2E #866353 #DAB570
+tiny-swords-41.png	128x192	grid64=2x3	cells=4	distinctShapes=4	repeats=x1,x1,x1	fill=22	#161C2E #936E69 #BC9782 #6D555C
+tiny-swords-42.png	128x192	grid64=2x3	cells=6	distinctShapes=6	repeats=x1,x1,x1	fill=34	#161C2E #E3C18C #AF8C79 #B48355
+tiny-swords-43.png	128x256	grid64=2x4	cells=8	distinctShapes=8	repeats=x1,x1,x1	fill=33	#161C2E #5AB9BB #448E9F #435B7D
+tiny-swords-44.png	128x256	grid64=2x4	cells=4	distinctShapes=4	repeats=x1,x1,x1	fill=26	#161C2E #B48355 #866353 #5A4646
+tiny-swords-45.png	128x256	grid64=2x4	cells=4	distinctShapes=4	repeats=x1,x1,x1	fill=30	#161C2E #545962 #66787B #7A9191
+tiny-swords-46.png	128x256	grid64=2x4	cells=8	distinctShapes=8	repeats=x1,x1,x1	fill=33	#161C2E #C5836E #B65555 #754867
+tiny-swords-47.png	128x128	grid64=2x2	cells=3	distinctShapes=3	repeats=x1,x1,x1	fill=8	#161C2E #E9F044 #CEA554 #AC7A58
+tiny-swords-48.png	1024x128	grid64=16x2	cells=32	distinctShapes=6	repeats=x8,x8,x5	fill=6	#161C2E #161726 #EFE1AB #FFFFFF
+tiny-swords-49.png	192x128	grid64=3x2	cells=6	distinctShapes=6	repeats=x1,x1,x1	fill=36	#161C2E #669D9D #506A69 #8CC3C4
+tiny-swords-50.png	192x128	grid64=3x2	cells=6	distinctShapes=6	repeats=x1,x1,x1	fill=29	#161C2E #669D9D #506A69 #8CC3C4
+tiny-swords-51.png	192x128	grid64=3x2	cells=6	distinctShapes=6	repeats=x1,x1,x1	fill=37	#161C2E #669D9D #506A69 #8CC3C4
+tiny-swords-52.png	768x576	grid64=12x9	cells=43	distinctShapes=30	repeats=x4,x3,x3	fill=22	#2F966A #161C2E #27716F #5AB659

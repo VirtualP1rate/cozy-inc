@@ -19,7 +19,12 @@ Read `docs/brainstorm.md` for the concept exploration that produced these requir
 - `packages/policies` — NPC neighbour policy agents, pure functions over `sim` state.
 - `packages/shared` — shared types and save-format definitions plus migrations.
 - `infra` — Dockerfiles and `compose.yaml` for podman.
-- Generated files: `dist/`, `node_modules/`, Playwright reports. Not committed.
+- `assets/tiny-swords/` — committed source art: 52 AI-generated sprite sheets, all on a 64 px cell
+  grid, plus `tiny-swords.zip` as the original drop kept for record.
+- Generated asset files: `assets/atlas.json` and the packed atlas image, produced from the committed
+  sheets by the build step, not committed. The manifest maps cell coordinates to semantic names
+  (tile, building, unit, prop); game code references names only, never raw cell coordinates, so a
+  reshuffled sheet does not silently change what the player sees.
   Screenshots written to `docs/evidence/` are committed as validation evidence.
 - External interfaces: REST/WebSocket API on `api`, PostgreSQL for saved runs, Redis for live
   leaderboards. The web build has no server dependency to play offline.
@@ -32,6 +37,8 @@ Read `docs/brainstorm.md` for the concept exploration that produced these requir
   or in the API; UI and API call the same sim functions.
 - Any change to sim rules must have a golden-fixture test, because offline progress, replay,
   and NPC fairness all depend on determinism.
+- The sprite manifest is art data, not sim data: the sim must never depend on which cell a name maps
+  to. Renaming or re-packing art cannot change a run's result.
 - Destructive work (save-format migration, `podman system prune`, dropping the dev database,
   force-pushing) needs authorization first.
 - Product and architecture decisions listed under "Unresolved questions" in `SPEC.md` are open;
@@ -72,3 +79,4 @@ inside where possible.
 - Read `ROADMAP.md` for phase order and exit criteria.
 - Read `TASKS.md` for current work and validation status.
 - Read `docs/brainstorm.md` for concept ideas and design rationale.
+- Read `docs/assets.md` for the sprite inventory, atlas rules, and the open cell-naming blocker.

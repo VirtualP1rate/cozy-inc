@@ -59,6 +59,9 @@ slot locally; offline progress works.
 - Local save slot in IndexedDB, versioned, with migration entry point and rollback path.
 - Offline catch-up with the documented cap and duplicate-load protection.
 - three.js isometric diorama, mid-poly: block, homestead, a few zombie visitors, day/night tint.
+- Sprite pipeline: build a packed atlas from the committed `assets/tiny-swords/` sheets plus a manifest
+  mapping cell coordinates to semantic names, rendered on an orthographic camera with cells z-sorted
+  by grid row. The manifest needs a visual pass before cells can be named.
 - UI panel: rates, costs, upgrade list, day log.
 - Optional sync is in scope for the MVP: the save slot syncs to the API when a server is reachable
   and keeps playing local-first when it is not. Reconnect re-syncs without discarding local progress.
@@ -162,7 +165,7 @@ readable journal. Scene and audio changes are validated with screenshots and man
 
 ### Included work
 
-- Day/night cycle, weather, rain-on-window, and interior lighting on a mid-poly isometric diorama.
+- Day/night cycle, weather, rain-on-window, and interior lighting over the sprite diorama.
 - Lo-fi ambience with per-session audio opt-in, no autoplay on first load.
 - Reduced-motion mode that keeps the sim correct while stopping scene animation.
 - Screen-reader labels, visible focus, contrast pass.
