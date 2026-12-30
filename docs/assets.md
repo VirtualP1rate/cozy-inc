@@ -67,9 +67,12 @@ atlas gaps in the pack rather than merged into the inventory, so the committed n
 run to run. `tools/check-sprite-counts.ps1` now cross-checks all three routes and compares only the sample
 rule, reporting the difference as gaps: `sheets checked: 52, mismatches: 0`.
 
-Why this matters for the atlas build: a packer keyed on the sample grid would skip those 23 cells, so the
-occupancy rule has to be chosen deliberately before Phase 1 — keep the sample grid, or move to whole-cell
-occupancy, which would change the committed 534. That is an open decision, not settled here.
+Decided by the project owner on 2026-12-30: **pack whole-cell, name by sample rule, gaps packed but
+unnamed.** The atlas build emits 557 cells — 534 named rows from the manifest plus 23 gap cells that carry
+pixels but have no semantic name — and the committed inventory stays at 534. Game code cannot reference a
+gap cell by name, so a gap cell can only be reached by coordinates and must not be relied on for gameplay.
+Whether a gap cell is worth naming at all is still open: a sub-10-ink-pixel threshold was proposed (12 of
+the 23 gaps are 6-10 pixels, 5 are 1-3) but not adopted.
 
 For confirmation batches: 18 shape families cover 154 cells, so one visual check can settle a whole family
 (the same name with a frame index applies to every member). A family whose signature has no empty sample

@@ -129,6 +129,10 @@ multiplayer, which keeps the scope small enough for one developer.
   with three.js as a packed sprite atlas on an orthographic isometric camera, z-sorted by grid row.
   The assets are project-owned and free to use, committed as source, with no third-party license or
   attribution obligation.
+- Atlas occupancy (decided by the project owner on 2026-12-30): the packer packs every cell that carries
+  any ink, so no pixels are lost. Semantic names still come from the sample-grid rule, so the 23 cells whose
+  ink falls between sample points are packed but unnamed. The committed inventory stays at 534 sample-rule
+  rows; the atlas carries 557 cells.
 - Hosting: public GitHub repository `cozy-inc`.
 
 ## Still open

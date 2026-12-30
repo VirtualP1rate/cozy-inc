@@ -266,8 +266,8 @@ tools/check-fixture.mjs` reports a match, `npm run e2e` passed and regenerated
   - Two definitions of "populated" disagree by 23 cells: the inventory's sample rule counts 534, the
     whole-cell rule counts 557. The inventory keeps the sample rule so committed numbers stay comparable;
     the 23 differing cells are recorded as atlas gaps in the review pack. Those cells are not in the
-    manifest, so they cannot be confirmed through it until the occupancy rule is decided — a Phase 1
-    decision, recorded as a blocker below.
+    manifest, so they cannot be confirmed through it. Decided by the owner on 2026-12-30: whole-cell
+    packing, sample-rule naming, gaps packed but unnamed, committed inventory unchanged at 534.
   - Manual validation: a person who can see the sheets flips rows to `confirmed`. The models available
     in this session have no image channel (retested on a second model on 2026-12-30; both return only
     image metadata), so nothing here is an observation of what a cell depicts.
@@ -275,8 +275,10 @@ tools/check-fixture.mjs` reports a match, `npm run e2e` passed and regenerated
     the confirmed rows back into `assets/atlas-manifest.csv`.
   - Dependencies or blockers: no vision channel in this session; the inferred names are placeholders
     until the owner confirms them. Phase 1 may reference names only after a row is `confirmed`.
-    Second blocker: the atlas occupancy rule (sample grid vs whole cell) is undecided, which leaves 23
-    populated cells outside the manifest and outside the packer.
+    Resolved blocker (owner, 2026-12-30): the atlas occupancy rule is whole-cell packing with sample-rule
+    naming, so the atlas carries 557 cells while the manifest keeps its 534 named rows and the 23 gap cells
+    stay packed but unnamed. Game code may not reference a gap cell by name. Whether gaps should be named
+    at all is still open — a sub-10-ink-pixel threshold was proposed, not adopted.
 
 - [ ] Open question: save lifetime and the 32-bit tick wrap.
   - `permilleAt` folds the tick with `Math.imul`, so a state recorded at tick `2^32` rolls identically to

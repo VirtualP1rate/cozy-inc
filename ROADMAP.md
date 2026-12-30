@@ -64,6 +64,10 @@ slot locally; offline progress works.
 - Sprite pipeline: build a packed atlas from the committed `assets/tiny-swords/` sheets plus a manifest
   mapping cell coordinates to semantic names, rendered on an orthographic camera with cells z-sorted
   by grid row. The manifest needs a visual pass before cells can be named.
+  - Packing rule (decided by the owner, 2026-12-30): the packer emits every cell that carries any ink
+    (557 cells), names come from the sample rule (534 rows), and the 23 cells whose ink falls between
+    sample points are packed but unnamed. Game code references names only, so an unnamed cell cannot be
+    drawn by name. The packer needs a test that no populated cell is skipped.
 - UI panel: rates, costs, upgrade list, day log.
 - Optional sync is in scope for the MVP: the save slot syncs to the API when a server is reachable
   and keeps playing local-first when it is not. Reconnect re-syncs without discarding local progress.
