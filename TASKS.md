@@ -217,6 +217,10 @@ tools/check-fixture.mjs` reports a match, `npm run e2e` passed and regenerated
   - CI annotation from the first run: `actions/checkout@v4` and `actions/setup-node@v4` were pinned to
     the deprecated Node 20 runtime line, so the workflow now uses `@v5`. Confirmed green on the bump
     commit — run `52694141930`, job `gate`, 39s, no deprecation annotation.
+  - Review-round commit: `33b7fa9` (26 files, +518/-77) pushed to `main` on 2026-12-30. CI green — run
+    `52777152661`, job `gate`, 49s, all steps passed. The run for the preceding commit `28e1be2`
+    (`52694649719`) is also success. No PR exists for this work, so hosted PR review state and review
+    threads are not applicable; CI is the remote gate.
   - Environment note recorded during the push: the `gh` token lacks the `workflow` scope for OAuth-app
     pushes, so a push containing `.github/workflows/ci.yml` is rejected over HTTPS. It succeeded over
     SSH with the registered key `C:/Users/Dustin/.ssh/id_ed25519`, offered explicitly because
