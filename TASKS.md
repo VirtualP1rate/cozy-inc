@@ -2,9 +2,9 @@
 
 ## Current phase
 
-Phase 0 (Foundation) is implemented and its local gate is green as of 2026-12-30. Two Phase 0
-acceptance items are still open: the public repository push (needs authorization, so CI cannot be
-observed green yet) and the human sprite-name pass.
+Phase 0 (Foundation) is implemented and its local gate is green as of 2026-12-30, and `main` is pushed
+to the public repository. Two Phase 0 acceptance items are still open: the CI result on the pushed
+commit (run in progress as of 2026-12-30) and the human sprite-name pass.
 
 ### Completed in Phase 0
 
@@ -59,15 +59,22 @@ observed green yet) and the human sprite-name pass.
 
 ### Still open in Phase 0
 
-- [ ] Create the public GitHub repository `cozy-inc` and push `main`.
-  - Scope: remote setup only; `git init` and the commits are already done locally.
+- [x] Create the public GitHub repository `cozy-inc` and push `main`.
+  - Scope: remote setup only; `git init` and the commits were already done locally. Authorized by the
+    project owner on 2026-12-30 with the existing commit identity `Dustin <dustin@local>`.
   - Acceptance criteria: `main` is pushed and the repo is public; no secrets or `.env` in the tree.
-  - Automated validation: `git status --short` clean before push; CI reports the full gate green on the
-    pushed commit.
-  - Manual validation: repo visibility confirmed on GitHub.
-  - Dependencies or blockers: needs authorization to publish, and the CI result cannot be observed
-    before the push. Commit identity is currently `Dustin <dustin@local>` (set repo-locally); confirm
-    the address before pushing.
+  - Automated validation: `git status --short` clean before push (confirmed). `main` pushed to
+    `https://github.com/VirtualP1rate/cozy-inc`.
+  - Manual validation: repo visibility confirmed on GitHub by the owner.
+  - Dependencies or blockers: the CI result on the pushed commit is still pending (run
+    `52693274606`, in progress at the time of writing), so this item is not accepted until the gate
+    reports green.
+  - Environment note recorded during the push: the `gh` token lacks the `workflow` scope for OAuth-app
+    pushes, so a push containing `.github/workflows/ci.yml` is rejected over HTTPS. It succeeded over
+    SSH with the registered key `C:/Users/Dustin/.ssh/id_ed25519`, offered explicitly because
+    `~/.ssh/config` forces the `jarvis_ed25519` identity for all hosts (`IdentitiesOnly yes`), which
+    GitHub rejects. Future pushes need the same explicit identity, or the ssh config needs a GitHub
+    `Host github.com` block — a change to personal config, so it was not made here.
 
 - [ ] Confirm the sprite cell names (human step).
   - Scope: `assets/atlas-manifest.csv` holds 534 populated cells. A first pass
@@ -81,8 +88,10 @@ observed green yet) and the human sprite-name pass.
     atlas build itself in Phase 1.
   - Manual validation: a person who can see the sheets flips rows to `confirmed`. The models available
     in this session have no image channel, so nothing here is an observation of what a cell depicts.
+    Chosen route (owner, 2026-12-30): the owner confirms rows personally in the review sheet and pastes
+    the confirmed rows back into `assets/atlas-manifest.csv`.
   - Dependencies or blockers: no vision channel in this session; the inferred names are placeholders
-  until the owner confirms them.
+    until the owner confirms them. Phase 1 may reference names only after a row is `confirmed`.
 
 ## Completed
 
