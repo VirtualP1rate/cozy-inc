@@ -68,9 +68,9 @@ the human sprite-name pass, plus the owner's own browser confirmation of the dev
     `52693274606`, job `gate`, 56s, all steps passed (lint, typecheck, test, build, test:sim,
     Playwright e2e, fixture check).
   - Manual validation: repo visibility confirmed on GitHub by the owner.
-  - CI annotation from that run: `actions/checkout@v4` and `actions/setup-node@v4` are pinned to the
-    deprecated Node 20 runtime line, so the workflow now uses `@v5`; the run for that change has not
-    been observed yet.
+  - CI annotation from the first run: `actions/checkout@v4` and `actions/setup-node@v4` were pinned to
+    the deprecated Node 20 runtime line, so the workflow now uses `@v5`. Confirmed green on the bump
+    commit — run `52694141930`, job `gate`, 39s, no deprecation annotation.
   - Environment note recorded during the push: the `gh` token lacks the `workflow` scope for OAuth-app
     pushes, so a push containing `.github/workflows/ci.yml` is rejected over HTTPS. It succeeded over
     SSH with the registered key `C:/Users/Dustin/.ssh/id_ed25519`, offered explicitly because
