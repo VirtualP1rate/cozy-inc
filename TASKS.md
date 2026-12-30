@@ -221,6 +221,12 @@ tools/check-fixture.mjs` reports a match, `npm run e2e` passed and regenerated
     `52777152661`, job `gate`, 49s, all steps passed. The run for the preceding commit `28e1be2`
     (`52694649719`) is also success. No PR exists for this work, so hosted PR review state and review
     threads are not applicable; CI is the remote gate.
+  - Geometry-pass commit: `301eada` (6 files, +1064/-8) pushed to `main` on 2026-12-30. Local gate green on
+    the pushed tree — lint, typecheck, `test` (24 tests, 6 files), build, `node tools/check-fixture.mjs`
+    (`fixture matches: cozy-1 at 86400 ticks`), Playwright e2e (1 passed). CI green — run `52792182223`,
+    job `gate`, 52s, all steps passed. The `docs/evidence/sprite-geometry.csv` and `sprite-review-pack.md`
+    files are committed as validation evidence; the PowerShell tools remain outside the lint gate's file
+    types, so they are checked by running them, not by ESLint/Prettier.
   - Environment note recorded during the push: the `gh` token lacks the `workflow` scope for OAuth-app
     pushes, so a push containing `.github/workflows/ci.yml` is rejected over HTTPS. It succeeded over
     SSH with the registered key `C:/Users/Dustin/.ssh/id_ed25519`, offered explicitly because
