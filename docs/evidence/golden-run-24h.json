@@ -1,0 +1,42 @@
+{
+  "seed": "cozy-1",
+  "ticks": 86400,
+  "simVersion": 1,
+  "actionOrder": "actions resolve at the start of the tick they are recorded for",
+  "documentedRules": {
+    "tickSeconds": 1,
+    "visitChancePermille": 12,
+    "litterPerVisitMilli": 35,
+    "comfortPenaltyPermillePerLitterMilli": 4,
+    "baseComfortMilli": 140,
+    "maxComfortMilli": 200,
+    "tidyClearMilli": 120,
+    "calmRatePermille": 8
+  },
+  "actions": [
+    {
+      "type": "tidy",
+      "tick": 1000
+    },
+    {
+      "type": "tidy",
+      "tick": 30000
+    },
+    {
+      "type": "tidy",
+      "tick": 60000
+    }
+  ],
+  "canonicalState": "{\"simVersion\":1,\"seed\":\"cozy-1\",\"seedHash\":1088837420,\"tick\":86400,\"litter\":34570,\"comfort\":2,\"calm\":10838,\"visitors\":998,\"actionsApplied\":3}",
+  "state": {
+    "simVersion": 1,
+    "seed": "cozy-1",
+    "seedHash": 1088837420,
+    "tick": 86400,
+    "litter": 34570,
+    "comfort": 2,
+    "calm": 10838,
+    "visitors": 998,
+    "actionsApplied": 3
+  }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cozy Inc. - block</title>
+    <style>
+      body { margin: 0; font-family: ui-sans-serif, system-ui, sans-serif; background: #14171f; color: #e8e6df; }
+      #stage { display: block; width: 100vw; height: 60vh; }
+      #hud { font-size: 14px; line-height: 1.5; padding: 12px 16px; }
+      #hud dl { display: grid; grid-template-columns: 12ch 12ch; gap: 4px 12px; margin: 0; }
+      #hud dt { color: #b6a66a; }
+      #controls { display: flex; gap: 8px; padding: 0 16px 16px; }
+      button { min-height: 44px; background: #2f966a; color: #fff; border: 0; padding: 8px 12px; }
+      button:focus-visible { outline: 2px solid #c6f0db; }
+      .empty { color: #b6a66a; }
+    </style>
+  </head>
+  <body>
+    <canvas id="stage" aria-label="Block diorama, empty"></canvas>
+    <div id="hud" role="status" aria-live="polite">
+      <dl>
+        <dt>seed</dt><dd id="seed"></dd>
+        <dt>tick</dt><dd id="tick"></dd>
+        <dt>comfort</dt><dd id="comfort"></dd>
+        <dt>calm</dt><dd id="calm"></dd>
+        <dt>visitors</dt><dd id="visitors"></dd>
+        <dt>draw calls</dt><dd id="draws"></dd>
+        <dt>fixture check</dt><dd id="fixture"></dd>
+      </dl>
+      <p class="empty">Nothing built yet: the block is empty and no server is running.</p>
+    </div>
+    <div id="controls">
+      <button id="step" type="button">Step one tick</button>
+      <button id="catchup" type="button">Catch up one hour</button>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -28,8 +28,10 @@ and renders an empty block. The public GitHub repository is `cozy-inc`.
 - Node must run outside the sandbox on Windows for package installs.
 - Risk: three.js on a mobile GPU is the widest performance unknown; the budget in `SPEC.md` cannot
   be verified until a scene exists, so it is deferred to Phase 2 manual testing.
-- Blocker: `node` and `podman` must run outside the sandbox on this machine (see `AGENTS.md`). The
-  compose stack has not been started yet, so its healthchecks are unverified.
+- Boundary: `node` and `podman` run outside the sandbox on this machine (see `AGENTS.md`). The compose
+  stack was started on 2026-12-30 and both healthchecks reported healthy.
+- Pending: the CI gate cannot be observed green until `main` is pushed to the public repository, which
+  needs authorization. Status is tracked in `TASKS.md`.
 
 ### Exit criteria
 

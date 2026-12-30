@@ -12,4 +12,6 @@ Planning and requirements live in the repo:
 - [docs/brainstorm.md](file:///d:/projects/cozy_inc_1/docs/brainstorm.md) — concept ideas
 - [AGENTS.md](file:///d:/projects/cozy_inc_1/AGENTS.md) — working rules for AI-assisted work
 
-Nothing is implemented yet. Setup and commands are documented in `AGENTS.md`.
+Phase 0 is in place: the deterministic sim core, a golden fixture run, the containerized backing
+services, and a dev page that ticks the sim and renders an empty block. The sprite atlas, the economy,
+and the scene itself are Phase 1. Setup and commands are documented in `AGENTS.md`.

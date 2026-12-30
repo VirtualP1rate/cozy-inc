@@ -2,55 +2,87 @@
 
 ## Current phase
 
-Phase 0 (Foundation) is planned but not authorized. Nothing below is implemented.
+Phase 0 (Foundation) is implemented and its local gate is green as of 2026-12-30. Two Phase 0
+acceptance items are still open: the public repository push (needs authorization, so CI cannot be
+observed green yet) and the human sprite-name pass.
+
+### Completed in Phase 0
+
+- [x] Resolve the sandbox boundary for `node` and `podman`.
+  - Scope: run these outside the sandbox; keep file edits, lint, typecheck and test collection inside
+    where possible.
+  - Validation actually observed on 2026-12-30: `node` (v22.23.5) and `podman` (6.2.0, machine `wsl`
+    running) both work outside the sandbox. Package-installing `npm` commands and any `node`/`podman`
+    invocation are run there; prettier/eslint were run in the same outside-sandbox gate because they
+    execute through `node`.
+  - Blocked in the sandbox (still true): `node.exe` lives outside the workspace, and podman cannot read
+    `C:\Users\Dustin\AppData\Roaming\containers` or reach the machine socket.
+
+- [x] Initialize the repository tooling.
+  - Delivered: npm workspaces (`apps/web`, `apps/api`, `packages/sim`, `packages/policies`,
+    `packages/shared`), strict `tsconfig.base.json`, ESLint flat config, Prettier, Vitest, Playwright,
+    `infra/Dockerfile.api`, `infra/Dockerfile.web`, `compose.yaml` (web, api, db, cache with
+    healthchecks and named volumes), `.env.example`, `.github/workflows/ci.yml`.
+  - Automated validation: `npm run lint` green, `npm run typecheck` green, `npm run test` 16 tests
+    green, `npm run build` green (2026-12-30).
+  - Issues the gate found and how they were fixed: cross-package `paths` conflicted with `rootDir` in
+    the build configs, so build configs now resolve `@cozy/sim` through the workspace symlink with
+    `declaration` enabled; ESLint was linting build output, so `**/dist/**` is ignored and
+    `tools/**/*.mjs` gets its globals declared; `@types/node` was missing from devDependencies.
+  - Manual validation: `podman compose up -d db cache` started both services and both healthchecks
+    reported healthy — `pg_isready` accepting connections, `redis-cli ping` → `PONG`.
+
+- [x] Seeded RNG and golden fixture for the first documented run.
+  - Delivered: integer-only seeded RNG keyed by `(seedHash, tick)` in `packages/sim`, tunables in one
+    data module, `tick`, `applyAction`, `run`, canonical serialization.
+  - The documented run: seed `cozy-1`, 86400 ticks, tidy at ticks 1000/30000/60000, recorded at
+    [docs/evidence/golden-run-24h.json](file:///d:/projects/cozy_inc_1/docs/evidence/golden-run-24h.json).
+    Regenerate deliberately with `npm run fixture`; a rule change must be recorded, not silently
+    overwritten.
+  - Automated validation: `npm run test:sim` 7 tests green, `node tools/check-fixture.mjs` reports a
+    match, and the client and API paths both reproduce the fixture byte-for-byte.
+  - Note recorded during validation: the API run route replays an action-free run unless the recorded
+    action ticks are passed, so `GET /api/runs/:seed` now accepts an optional `actions` list; the
+    parity test compares against the fixture with those actions. The Fastify body limit is set above
+    the app-level save cap so `MAX_SAVE_BYTES` in `@cozy/shared` is the rule that rejects a large blob.
+  - Test fix recorded: the policy test now applies the policy's actions through `applyAction` in
+    `packages/sim` rather than mutating state itself, so the replay path and the direct path agree.
+
+- [x] Playwright evidence for the Phase 0 page.
+  - Automated validation: `npm run e2e` passed; the committed screenshot is
+    [docs/evidence/phase0-dev-page.png](file:///d:/projects/cozy_inc_1/docs/evidence/phase0-dev-page.png).
+    It asserts the documented seed, that ticks advance from the UI's wall clock, the one-hour catch-up,
+    draw calls below 10, and that the page prints the fixture canonical state. No API server was
+    running during the run.
+  - Manual validation still open: the project owner opening the page in a browser and confirming the
+    numbers advance offline is the acceptance step; headless evidence alone is not that confirmation.
+
+### Still open in Phase 0
 
 - [ ] Create the public GitHub repository `cozy-inc` and push `main`.
-  - Scope: remote setup only; `git init` and the first docs commit are already done locally.
+  - Scope: remote setup only; `git init` and the commits are already done locally.
   - Acceptance criteria: `main` is pushed and the repo is public; no secrets or `.env` in the tree.
-  - Automated validation: `git status --short` clean before push.
+  - Automated validation: `git status --short` clean before push; CI reports the full gate green on the
+    pushed commit.
   - Manual validation: repo visibility confirmed on GitHub.
-  - Dependencies or blockers: needs authorization to publish. Commit identity is currently
-    `Dustin <dustin@local>` (set repo-locally); confirm the address before pushing.
+  - Dependencies or blockers: needs authorization to publish, and the CI result cannot be observed
+    before the push. Commit identity is currently `Dustin <dustin@local>` (set repo-locally); confirm
+    the address before pushing.
 
-- [ ] Resolve the sandbox boundary for `node` and `podman`.
-  - Scope: approve running these outside the sandbox, or add the denied paths to the sandbox allowlist.
-  - Acceptance criteria: `node --version` and `podman --version` succeed, and
-    `podman compose up -d db cache` starts both services healthy.
-  - Automated validation: not applicable.
-  - Manual validation: one compose start observed on Windows with both healthchecks green.
-  - Dependencies or blockers: in the sandbox, `node.exe` is outside the workspace (Access is denied),
-    and podman cannot read `C:\Users\Dustin\AppData\Roaming\containers` nor reach the machine socket.
-    Running outside the sandbox works today: podman 6.2.0, `podman-machine` (wsl) currently running.
-    All other steps (lint, typecheck, tests, build) should stay sandboxed where they can.
-
-- [ ] Initialize the repository tooling.
-  - Scope: npm workspaces, tsconfig, ESLint, Prettier, Vitest, Playwright, `infra/Dockerfile.*`,
-    `compose.yaml` with `web`, `api`, `db`, `cache`, healthchecks, named volumes, rootless podman.
-  - Acceptance criteria: full local gate runs green on a clean checkout; `podman compose up -d db cache`
-    reports both services healthy.
-  - Automated validation: `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`.
-  - Manual validation: compose start and healthcheck observation.
-  - Dependencies or blockers: needs approval to implement; depends on the sandbox boundary above.
-
-- [ ] Build the sprite atlas and the cell-to-name manifest from `assets/tiny-swords/`.
-  - Scope: 52 committed AI-generated sheets, all on a 64 px cell grid. A build step packs one atlas
-    image and emits `assets/atlas.json` mapping cell coordinates to semantic names (tile, building,
-    unit, prop). Game code uses names only, never raw cell coordinates.
-  - Acceptance criteria: every manifest entry resolves to a cell inside an atlas page, and a test fails
-    on an out-of-range or duplicate entry. Re-packing or renaming art cannot change a run's result.
-  - Automated validation: manifest schema and atlas-build tests, `npm run test`, `npm run build`, plus a
-    rendered screenshot of a named set of cells in `docs/evidence/`.
-  - Manual validation: the cell-to-name mapping itself, by someone who can see the sheets.
-  - Dependencies or blockers: cell names need a visual pass. The models available in this session cannot
-    see images, so programmatic analysis (cell grid, per-cell shape signatures, palette) is the only
-    evidence available here; the mapping is a human step, not an agent claim.
-
-- [ ] Seeded RNG and golden fixture for the first documented run.
-  - Scope: seeded RNG in `packages/sim`, one recorded fixture run stored under `docs/evidence/`.
-  - Acceptance criteria: the fixture reproduces byte-for-byte through both the client and API paths.
-  - Automated validation: `npm run test:sim`.
-  - Manual validation: none required.
-  - Dependencies or blockers: blocked by the repo tooling.
+- [ ] Confirm the sprite cell names (human step).
+  - Scope: `assets/atlas-manifest.csv` holds 534 populated cells. A first pass
+    (`tools/infer-naming.ps1`) assigned placeholder names and categories from measurement only —
+    palette cluster, 8x8 shape signature, fill fraction — and every row is `status inferred`.
+    `tools/contact-sheet.ps1` regenerates the review sheet
+    [docs/evidence/contact-sheet.html](file:///d:/projects/cozy_inc_1/docs/evidence/contact-sheet.html)
+    and rewrites the manifest, preserving any row already marked `confirmed`.
+  - Automated validation: `tools/check-sprite-counts.ps1` cross-checks populated-cell counts by two
+    independent routes — 52 sheets, 0 mismatches. Manifest schema and atlas-build tests come with the
+    atlas build itself in Phase 1.
+  - Manual validation: a person who can see the sheets flips rows to `confirmed`. The models available
+    in this session have no image channel, so nothing here is an observation of what a cell depicts.
+  - Dependencies or blockers: no vision channel in this session; the inferred names are placeholders
+  until the owner confirms them.
 
 ## Completed
 
@@ -62,6 +94,14 @@ Phase 0 (Foundation) is planned but not authorized. Nothing below is implemented
 - [x] Product and architecture decisions recorded in `SPEC.md`.
   - Decided: TypeScript throughout (the earlier "TScan" was a typo), sync and accounts in the MVP,
     legacy-monument prestige, horde pressure included as a sim rule, mid-poly isometric diorama,
-    public repo named `cozy-inc`.
-  - Validation: confirmed by the project owner. Still open: asset pipeline and licensing, whether
-    Heirloom effects are multipliers or action unlocks, and per-slot versus per-account Block Goals.
+    public repo named `cozy-inc`, self-owned AI-generated sprite art committed as source with no
+    license or attribution obligation.
+  - Validation: confirmed by the project owner. Still open: whether Heirloom effects are multipliers
+    or action unlocks, per-slot versus per-account Block Goals, the audio source, and repo hosting.
+
+- [x] Sprite inventory and validation harness.
+  - Committed: 52 sheets and `tiny-swords.zip`, `docs/assets.md`, `tools/analyze-sprites.ps1`,
+    `tools/contact-sheet.ps1`, `tools/check-sprite-counts.ps1`, `assets/atlas-manifest.csv`,
+    `docs/evidence/sprite-analysis.txt`, `docs/evidence/contact-sheet.html`.
+  - Validation: `tools/check-sprite-counts.ps1` green (52 sheets, 0 mismatches). Content claims are
+    measurements only; see the open item above.
