@@ -4,41 +4,51 @@
 
 Phase 0 (Foundation) is planned but not authorized. Nothing below is implemented.
 
-- [x] Planning documents created.
-  - Scope: `AGENTS.md`, `SPEC.md`, `ROADMAP.md`, `TASKS.md`, `docs/brainstorm.md`.
-  - Acceptance criteria: requirements, phase order, and validation are documented; open decisions are recorded rather than assumed.
-  - Automated validation: not applicable (documents only).
-  - Manual validation: project owner review of the brainstorm and the open questions.
-  - Dependencies or blockers: none.
+- [ ] Create the public GitHub repository `cozy-inc` and push `main`.
+  - Scope: remote setup only; `git init` and the first docs commit are already done locally.
+  - Acceptance criteria: `main` is pushed and the repo is public; no secrets or `.env` in the tree.
+  - Automated validation: `git status --short` clean before push.
+  - Manual validation: repo visibility confirmed on GitHub.
+  - Dependencies or blockers: needs authorization to publish. Commit identity is currently
+    `Dustin <dustin@local>` (set repo-locally); confirm the address before pushing.
 
-- [ ] Resolve open product decisions.
-  - Scope: the items listed under "Unresolved questions" in `SPEC.md`, in particular what "TScan"
-    refers to, whether sync/accounts are in the MVP, prestige model, neighbour competition style,
-    and the public repository name.
-  - Acceptance criteria: each decision is written into `SPEC.md` as a decision, not left open.
+- [ ] Resolve the sandbox boundary for `node` and `podman`.
+  - Scope: approve running these outside the sandbox, or add the denied paths to the sandbox allowlist.
+  - Acceptance criteria: `node --version` and `podman --version` succeed, and
+    `podman compose up -d db cache` starts both services healthy.
   - Automated validation: not applicable.
-  - Manual validation: project owner confirms.
-  - Dependencies or blockers: blocks Phase 0 CI shape (REST vs typed RPC contract) and the Phase 3
-    leaderboard shape.
+  - Manual validation: one compose start observed on Windows with both healthchecks green.
+  - Dependencies or blockers: in the sandbox, `node.exe` is outside the workspace (Access is denied),
+    and podman cannot read `C:\Users\Dustin\AppData\Roaming\containers` nor reach the machine socket.
+    Running outside the sandbox works today: podman 6.2.0, `podman-machine` (wsl) currently running.
+    All other steps (lint, typecheck, tests, build) should stay sandboxed where they can.
 
-- [ ] Initialize the repository and container tooling.
-  - Scope: `git init`, `main` branch, `.gitignore`, `.env.example`, npm workspaces, tsconfig, lint,
-    Vitest, Playwright, `infra/Dockerfile.*`, `compose.yaml`.
+- [ ] Initialize the repository tooling.
+  - Scope: npm workspaces, tsconfig, ESLint, Prettier, Vitest, Playwright, `infra/Dockerfile.*`,
+    `compose.yaml` with `web`, `api`, `db`, `cache`, healthchecks, named volumes, rootless podman.
   - Acceptance criteria: full local gate runs green on a clean checkout; `podman compose up -d db cache`
     reports both services healthy.
   - Automated validation: `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`.
-  - Manual validation: podman machine start and compose healthcheck observation on Windows.
-  - Dependencies or blockers: requires approval to implement; needs rootless podman storage
-    initialized, which failed a permissions check in the current sandbox.
+  - Manual validation: compose start and healthcheck observation.
+  - Dependencies or blockers: needs approval to implement; depends on the sandbox boundary above.
 
 - [ ] Seeded RNG and golden fixture for the first documented run.
-  - Scope: seeded RNG in `packages/sim`, one fixture run recorded in `docs/evidence/`.
-  - Acceptance criteria: the fixture reproduces byte-for-byte in both client and API code paths.
+  - Scope: seeded RNG in `packages/sim`, one recorded fixture run stored under `docs/evidence/`.
+  - Acceptance criteria: the fixture reproduces byte-for-byte through both the client and API paths.
   - Automated validation: `npm run test:sim`.
   - Manual validation: none required.
-  - Dependencies or blockers: blocked by repo tooling.
+  - Dependencies or blockers: blocked by the repo tooling.
 
 ## Completed
 
-Move tasks here only after their acceptance criteria and required validation pass. Record skipped
-validation and residual risk instead of marking incomplete work done.
+- [x] Planning documents created: `AGENTS.md`, `SPEC.md`, `ROADMAP.md`, `TASKS.md`,
+  `docs/brainstorm.md`, `.gitignore`, `README.md`. Committed as `369607d`.
+  - Validation: documents only; no automated gate applies. Manual review by the project owner is the
+    acceptance step, and it is what settled the decisions below.
+
+- [x] Product and architecture decisions recorded in `SPEC.md`.
+  - Decided: TypeScript throughout (the earlier "TScan" was a typo), sync and accounts in the MVP,
+    legacy-monument prestige, horde pressure included as a sim rule, mid-poly isometric diorama,
+    public repo named `cozy-inc`.
+  - Validation: confirmed by the project owner. Still open: asset pipeline and licensing, whether
+    Heirloom effects are multipliers or action unlocks, and per-slot versus per-account Block Goals.

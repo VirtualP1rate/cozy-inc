@@ -39,7 +39,12 @@ Read `docs/brainstorm.md` for the concept exploration that produced these requir
 
 ## Commands
 
-Run from the repo root. Node 22 LTS, npm workspaces.
+Run from the repo root. Node 22 LTS, npm workspaces, TypeScript throughout.
+
+On this machine `node` and `podman` cannot run inside the sandbox: `node.exe` lives outside the
+workspace, and the sandbox denies `C:\Users\Dustin\AppData\Roaming\containers` plus the podman machine
+socket. Run those commands outside the sandbox; file edits, lint, typecheck, and test collection stay
+inside where possible.
 
 - `npm install` — install workspaces. On Windows, package-installing commands need to run outside the sandbox.
 - `podman compose up -d db cache` — start the containerized backing services.

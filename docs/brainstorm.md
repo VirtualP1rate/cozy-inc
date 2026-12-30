@@ -130,8 +130,9 @@ scored runs of a pure function. No matchmaking, no presence, no sockets required
 
 ## Scene and art
 
-- Isometric diorama of one block: a homestead, a garden, a fence, a road, three or four zombie
-  visitors moving slowly. Low-poly, warm palette, soft shadows.
+- Mid-poly isometric diorama of one block: a homestead, a garden, a fence, a road, three or four zombie
+  visitors moving slowly. Warm palette, soft shadows, enough detail that a visibly tidier block reads
+  as tidier at a glance.
 - Day/night tint and weather driven by the sim's ambience state, not by a shader timer.
 - Reduced-motion mode: scene freezes, numbers keep running. The sim must be correct in both modes.
 - Audio: kettle, rain, distant traffic, a lo-fi bed. Off by default until the player opts in.
@@ -160,9 +161,8 @@ flowchart TD
   sync["Optional cloud sync + replay validation"] --> api
 ```
 
-If "TScan" turns out to mean tRPC, `packages/shared` would also expose the typed client contract for
-`api`; if it is an existing project of the owner, the API layer should call into it instead of
-Fastify. This is the main unresolved architectural branch.
+Resolved: the stack is TypeScript end to end, `packages/shared` carries types and the save schema, and
+the API is plain REST plus WebSocket, so the client has no RPC dependency to carry.
 
 ## Testing and validation angles
 

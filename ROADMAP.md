@@ -9,11 +9,12 @@ need authorization before implementation; nothing here is built yet.
 
 A runnable monorepo: workspaces, TypeScript config, lint/test tooling, podman compose for the
 backing services, and CI running the local gate. `npm run dev` opens a page that ticks the sim
-and renders an empty block.
+and renders an empty block. The public GitHub repository is `cozy-inc`.
 
 ### Included work
 
-- `git init` on the workspace, `main` branch, `.gitignore`, `.env.example`.
+- `git init` on the workspace, `main` branch, `.gitignore`, `.env.example`. The public GitHub
+  repository is `cozy-inc`; the push needs authorization.
 - npm workspaces for `apps/web`, `apps/api`, `packages/sim`, `packages/policies`, `packages/shared`.
 - Strict `tsconfig`, ESLint, Prettier, Vitest, Playwright.
 - Seeded RNG module in `packages/sim` as the only source of randomness.
@@ -27,6 +28,8 @@ and renders an empty block.
 - Node must run outside the sandbox on Windows for package installs.
 - Risk: three.js on a mobile GPU is the widest performance unknown; the budget in `SPEC.md` cannot
   be verified until a scene exists, so it is deferred to Phase 2 manual testing.
+- Blocker: `node` and `podman` must run outside the sandbox on this machine (see `AGENTS.md`). The
+  compose stack has not been started yet, so its healthchecks are unverified.
 
 ### Exit criteria
 
@@ -55,8 +58,10 @@ slot locally; offline progress works.
 - Automation tiers: manual, auto-broom, zombie crew.
 - Local save slot in IndexedDB, versioned, with migration entry point and rollback path.
 - Offline catch-up with the documented cap and duplicate-load protection.
-- three.js isometric diorama: block, homestead, a few zombie visitors, day/night tint.
+- three.js isometric diorama, mid-poly: block, homestead, a few zombie visitors, day/night tint.
 - UI panel: rates, costs, upgrade list, day log.
+- Optional sync is in scope for the MVP: the save slot syncs to the API when a server is reachable
+  and keeps playing local-first when it is not. Reconnect re-syncs without discarding local progress.
 
 ### Dependencies and risks
 
@@ -70,11 +75,14 @@ slot locally; offline progress works.
 - Closing the tab, waiting 8 hours, and reopening produces the same state as an equivalent
   simulated run within the documented tolerance.
 - Playwright screenshot shows the scene, panel, and an empty-state message.
+- With a server running, a save slot syncs; with the network disabled the same slot still plays and
+  then re-syncs on reconnect.
 
 ### Validation
 
 - Automated: sim unit tests, golden fixture for 8 h offline catch-up, migration test, `npm run e2e`.
 - Manual: play one full session on desktop; confirm keyboard-only reachability of the upgrade list.
+  Confirm the sync-on and sync-off paths by stopping the api container and reopening the game.
 
 ## Phase 2: Progression and prestige
 
@@ -86,7 +94,8 @@ block") that carries permanent Heirlooms. A run has a beginning, a middle, and a
 ### Included work
 
 - Upgrade tree and milestone definitions.
-- Prestige reset with carry-over rules; block traits (sunlight, shade, water, horde density).
+- Prestige with legacy-monument carry-over: the old block remains standing and Heirlooms come from
+  what was left behind. Block traits (sunlight, shade, water, horde density).
 - Achievements and postcard collection.
 - Save schema v2 plus migration from v1 and its tests.
 
@@ -121,8 +130,8 @@ Goals compare your result to theirs.
 - Difficulty tiers per personality; reproducible runs per seed.
 - Horizon scoring (30 min, 2 h, 24 h) and the comparison UI.
 - Ghost replay: replay a neighbour's recorded action log against your own scene.
-- Optional horde-pressure rule: gentle zombies wander to the coziest block, so neighbours compete
-  for the same visitors. This is a sim rule change and needs its own fixture.
+- Horde pressure is included, not optional: gentle zombies wander to the coziest block, so neighbours
+  compete for the same visitors. This is a sim rule change and needs its own fixture.
 - Run generation and leaderboard in the API; PostgreSQL tables for runs and scores.
 
 ### Dependencies and risks
@@ -153,7 +162,7 @@ readable journal. Scene and audio changes are validated with screenshots and man
 
 ### Included work
 
-- Day/night cycle, weather, rain-on-window, interior lighting.
+- Day/night cycle, weather, rain-on-window, and interior lighting on a mid-poly isometric diorama.
 - Lo-fi ambience with per-session audio opt-in, no autoplay on first load.
 - Reduced-motion mode that keeps the sim correct while stopping scene animation.
 - Screen-reader labels, visible focus, contrast pass.

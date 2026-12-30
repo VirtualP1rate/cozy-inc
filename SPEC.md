@@ -112,15 +112,24 @@ multiplayer, which keeps the scope small enough for one developer.
 - Manual check on a mid-range phone: 30 fps sustained for 5 minutes, keyboard/touch reachability of
   all upgrade actions.
 
-## Unresolved questions
+## Decisions
 
-- Exact scope of "TScan": whether it is tRPC-style shared-type RPC, TanStack server-state, or an
-  existing project of the project owner that the API should reuse. This decides whether `packages/shared`
-  exposes a client contract or the API is plain REST.
-- Whether cloud sync and accounts ship in the MVP or only after the solo loop is fun offline.
-- Prestige model: reset-the-run prestige or legacy-monument prestige that leaves the block standing.
-- Neighbour competition style: pure score comparison, horde-pressure mechanics (which block the
-  zombies wander to), or both.
-- Art direction: low-poly isometric diorama versus first-person room; determines asset pipeline and
-  licensing decisions.
-- Repo hosting: confirm the public GitHub repository name before the first push.
+- Language: TypeScript throughout. `packages/shared` carries types, the save schema, and migrations
+  only; the API is plain REST plus WebSocket, with no RPC framework assumed.
+- Cloud sync and accounts are in the MVP. Local-first IndexedDB is still what you actually play
+  against; sync is an optional layer that turns on when a server is reachable.
+- Prestige: legacy-monument model. The old block stays standing as a monument and Heirlooms come from
+  what was left behind, not from a wiped run.
+- Neighbour competition: horizon score comparison plus horde pressure. The coziest block on the block
+  row attracts the wandering zombies, so neighbours compete for the same visitors. Horde pressure is a
+  sim rule, not a UI flourish, so it needs its own golden fixture.
+- Art direction: mid-poly isometric diorama.
+- Hosting: public GitHub repository `cozy-inc`.
+
+## Still open
+
+- Asset pipeline and licensing for mid-poly models and the lo-fi audio bed: own assets or
+  CC-licensed packs.
+- Whether Heirloom effects are multipliers or new action unlocks. Multipliers keep the rule set fixed;
+  action unlocks change `packages/sim` and therefore the fixture set.
+- Whether a weekly Block Goal is scored per save slot or per account.
