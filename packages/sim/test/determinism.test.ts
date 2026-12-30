@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { run, createState, tick, canonicalState, TUNABLES } from "../src/index.js";
+import { run, createState, tick, applyAction, canonicalState } from "../src/index.js";
 
 const SEED = "cozy-1";
 
@@ -22,8 +22,7 @@ describe("determinism", () => {
     const expected = createState(SEED);
     for (let t = 0; t < 1002; t++) {
       if (t === 1000) {
-        expected.litter = Math.max(0, expected.litter - TUNABLES.tidyClearMilli);
-        expected.actionsApplied += 1;
+        applyAction(expected, { type: "tidy", tick: t });
       }
       tick(expected, 1);
     }

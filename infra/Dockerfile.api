@@ -1,11 +1,20 @@
 FROM docker.io/library/node:22-alpine AS build
 WORKDIR /app
+
+# npm ci needs every workspace package.json present, otherwise the workspace links and the
+# workspace-only dependencies are missing from node_modules at build and run time.
 COPY package.json package-lock.json ./
+COPY packages/sim/package.json packages/sim/
+COPY packages/policies/package.json packages/policies/
+COPY packages/shared/package.json packages/shared/
+COPY apps/api/package.json apps/api/
+COPY apps/web/package.json apps/web/
 RUN npm ci
+
 COPY tsconfig.base.json ./
 COPY packages packages
 COPY apps/api apps/api
-RUN npm run build -w @cozy/shared && npm run build -w @cozy/sim && npm run build -w @cozy/policies && npm run build -w @cozy/api
+RUN npm run build -w @cozy/sim && npm run build -w @cozy/policies && npm run build -w @cozy/shared && npm run build -w @cozy/api
 
 FROM docker.io/library/node:22-alpine
 WORKDIR /app

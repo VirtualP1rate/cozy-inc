@@ -1,4 +1,4 @@
-import type { SimAction, SimState } from "@cozy/sim";
+import { TUNABLES, type SimAction, type SimState } from "@cozy/sim";
 
 /**
  * A policy is a pure function from state to the next action. Personalities and difficulty tiers
@@ -9,7 +9,7 @@ export type Policy = (state: SimState) => SimAction | null;
 
 /** Phase 0 placeholder: tidy when litter passes half the tidy threshold. Deterministic by shape. */
 export const caretaker: Policy = (state) => {
-  if (state.litter > 60) {
+  if (state.litter > TUNABLES.tidyClearMilli / 2) {
     return { type: "tidy", tick: state.tick };
   }
   return null;

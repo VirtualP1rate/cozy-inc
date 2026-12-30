@@ -17,7 +17,7 @@ services:
       retries: 10
       start_period: 10s
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
 
   cache:
     image: docker.io/library/redis:7-alpine
@@ -32,7 +32,7 @@ services:
       retries: 10
       start_period: 5s
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
 
   api:
     build:
@@ -42,14 +42,13 @@ services:
     environment:
       DATABASE_URL: postgres://cozy:${POSTGRES_PASSWORD:-cozy-dev}@db:5432/cozy
       REDIS_URL: redis://cache:6379/0
-      COZY_SIM_VERSION: "1"
     depends_on:
       db:
         condition: service_healthy
       cache:
         condition: service_healthy
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
 
   web:
     build:
@@ -60,7 +59,7 @@ services:
       api:
         condition: service_started
     ports:
-      - "5173:80"
+      - "127.0.0.1:5173:80"
 
 volumes:
   db-data:

@@ -9,7 +9,7 @@ export default defineConfig({
   webServer: {
     command: "npm run dev -w @cozy/web",
     url: "http://localhost:5173",
-    reuse: true,
+    reuseExistingServer: true,
     timeout: 30000,
   },
 });

@@ -6,11 +6,11 @@ fixed horizons. Solo, no real-time multiplayer.
 
 Planning and requirements live in the repo:
 
-- [SPEC.md](file:///d:/projects/cozy_inc_1/SPEC.md) — requirements and acceptance criteria
-- [ROADMAP.md](file:///d:/projects/cozy_inc_1/ROADMAP.md) — phase order and exit criteria
-- [TASKS.md](file:///d:/projects/cozy_inc_1/TASKS.md) — current work and validation status
-- [docs/brainstorm.md](file:///d:/projects/cozy_inc_1/docs/brainstorm.md) — concept ideas
-- [AGENTS.md](file:///d:/projects/cozy_inc_1/AGENTS.md) — working rules for AI-assisted work
+- [SPEC.md](SPEC.md) — requirements and acceptance criteria
+- [ROADMAP.md](ROADMAP.md) — phase order and exit criteria
+- [TASKS.md](TASKS.md) — current work and validation status
+- [docs/brainstorm.md](docs/brainstorm.md) — concept ideas
+- [AGENTS.md](AGENTS.md) — working rules for AI-assisted work
 
 Phase 0 is in place: the deterministic sim core, a golden fixture run, the containerized backing
 services, and a dev page that ticks the sim and renders an empty block. The sprite atlas, the economy,

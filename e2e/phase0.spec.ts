@@ -1,4 +1,9 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+
+const FIXTURE = JSON.parse(
+  readFileSync(new URL("../docs/evidence/golden-run-24h.json", import.meta.url), "utf8"),
+) as { canonicalState: string };
 
 test("phase 0 page ticks from the documented seed and renders an empty block", async ({ page }) => {
   await page.goto("/");
@@ -15,7 +20,11 @@ test("phase 0 page ticks from the documented seed and renders an empty block", a
   expect(afterCatchUp).toBeGreaterThanOrEqual(ticking + 3600);
 
   const draws = Number(await page.locator("#draws").textContent());
+  expect(draws).toBeGreaterThanOrEqual(1);
   expect(draws).toBeLessThan(10);
+
+  // The page prints the client path of the documented run, so it must match the committed fixture.
+  await expect(page.locator("#fixture")).toHaveText(FIXTURE.canonicalState);
 
   await page.screenshot({ path: "docs/evidence/phase0-dev-page.png", fullPage: true });
 });

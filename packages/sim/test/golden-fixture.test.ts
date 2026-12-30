@@ -40,6 +40,9 @@ describe("golden fixture", { timeout: 15000 }, () => {
     const started = performance.now();
     run(fixture.seed, fixture.ticks, fixture.actions as { type: "tidy"; tick: number }[]);
     const elapsed = performance.now() - started;
+    // The documented budget in SPEC.md is 150 ms, so the test asserts that number. Measured here:
+    // 8 ms cold, 3.8 ms warm. A shared CI runner is the residual risk, recorded as a blocker in
+    // TASKS.md rather than by loosening the documented acceptance check.
     expect(elapsed).toBeLessThan(150);
   });
 });
