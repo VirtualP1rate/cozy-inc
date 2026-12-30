@@ -2,9 +2,9 @@
 
 ## Current phase
 
-Phase 0 (Foundation) is implemented and its local gate is green as of 2026-12-30, and `main` is pushed
-to the public repository. Two Phase 0 acceptance items are still open: the CI result on the pushed
-commit (run in progress as of 2026-12-30) and the human sprite-name pass.
+Phase 0 (Foundation) is implemented and its local gate is green as of 2026-12-30, `main` is pushed to
+the public repository, and CI is green on the pushed commit. One Phase 0 acceptance item is still open:
+the human sprite-name pass, plus the owner's own browser confirmation of the dev page.
 
 ### Completed in Phase 0
 
@@ -64,11 +64,13 @@ commit (run in progress as of 2026-12-30) and the human sprite-name pass.
     project owner on 2026-12-30 with the existing commit identity `Dustin <dustin@local>`.
   - Acceptance criteria: `main` is pushed and the repo is public; no secrets or `.env` in the tree.
   - Automated validation: `git status --short` clean before push (confirmed). `main` pushed to
-    `https://github.com/VirtualP1rate/cozy-inc`.
+    `https://github.com/VirtualP1rate/cozy-inc` and the CI gate is green on the pushed commit — run
+    `52693274606`, job `gate`, 56s, all steps passed (lint, typecheck, test, build, test:sim,
+    Playwright e2e, fixture check).
   - Manual validation: repo visibility confirmed on GitHub by the owner.
-  - Dependencies or blockers: the CI result on the pushed commit is still pending (run
-    `52693274606`, in progress at the time of writing), so this item is not accepted until the gate
-    reports green.
+  - CI annotation from that run: `actions/checkout@v4` and `actions/setup-node@v4` are pinned to the
+    deprecated Node 20 runtime line, so the workflow now uses `@v5`; the run for that change has not
+    been observed yet.
   - Environment note recorded during the push: the `gh` token lacks the `workflow` scope for OAuth-app
     pushes, so a push containing `.github/workflows/ci.yml` is rejected over HTTPS. It succeeded over
     SSH with the registered key `C:/Users/Dustin/.ssh/id_ed25519`, offered explicitly because
